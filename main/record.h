@@ -1,5 +1,7 @@
 #pragma once
 
+void updateLed();
+
 void readTemperature();
 void readTemperature(bool simulatedData);
 

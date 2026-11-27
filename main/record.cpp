@@ -1,3 +1,10 @@
+#include <pinout.h>
+#include <Arduino.h>
+
+static bool ledPulseActive = false;
+static unsigned long ledPulseStartedAt = 0;
+
+
 
 void readTemperature()
 {
@@ -8,8 +15,20 @@ void readTemperature(bool simulatedData)
 {
     if (simulatedData) {
         //todo
+
+      digitalWrite(BUILTIN_LED, HIGH);
+      ledPulseStartedAt = millis();
+      ledPulseActive = true;
     } else {
         readTemperature();
+    }
+}
+
+void updateLed()
+{
+    if (ledPulseActive && millis() - ledPulseStartedAt >= 500) {
+        digitalWrite(BUILTIN_LED, LOW);
+        ledPulseActive = false;
     }
 }
 
@@ -24,7 +43,16 @@ void readLight(bool simulatedData)
 {
   if (simulatedData) {
     //todo
-  } else {
+  
+
+
+
+
+
+
+
+
+} else {
     readLight();
   }
 }
@@ -40,6 +68,14 @@ void readHumidity(bool simulatedData)
 {
     if (simulatedData) {
         //todo
+
+
+
+
+
+
+
+
     } else {
         readHumidity();
     }
@@ -55,9 +91,14 @@ void readPressure(bool simulatedData)
 {
   if (simulatedData) {
     //todo
+
+
+
+
+
+
   } else {
     readPressure();
   }
-}
 }
 
