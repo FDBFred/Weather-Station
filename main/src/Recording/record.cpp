@@ -1,4 +1,4 @@
-#include <pinout.h>
+#include "../../pinout.h"
 #include <Arduino.h>
 
 static bool ledPulseActive = false;
@@ -101,4 +101,3 @@ void readPressure(bool simulatedData)
     readPressure();
   }
 }
-
