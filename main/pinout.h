@@ -6,3 +6,5 @@
 #define PIN_TEMP 32
 
 #define BUILTIN_LED 2
+
+#define PIN_SD_CS 5

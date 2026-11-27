@@ -14,6 +14,8 @@ void setup() {
     Serial.println("Failed to create sensor task");
   }
 
+  if (xTaskCreate())
+
 }
 
 void loop() {
