@@ -5,7 +5,7 @@
 #include <pinout.h>
 #include "src/Recording/SensorManager.h"
 #include "src/Logging/DataManager.h"
-//define WSD as the name of all the data (temp, windspeed etc) refer to esp32 sever file called DataServer
+
 void setup() {
   Serial.begin(115200);
   //TODO: Initialize SD card and check for errors
