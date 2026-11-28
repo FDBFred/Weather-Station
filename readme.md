@@ -1,1 +1,1 @@
-the method name for all the data is WSD (Weather Station Data)
+WSD (Weather Station Data) is the name for all the data is as a string together 
