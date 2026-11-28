@@ -1,5 +1,7 @@
 #include <SPI.h>
 #include <WiFi.h>
+#include <FS.h>
+#include <SD.h>
 
 char ssid[] = "myNetwork";          //  your network SSID (name)
 char pass[] = "myPassword";   // your network password
@@ -10,6 +12,10 @@ WiFiServer server(80);
 void setup() {
   // initialize serial:
   Serial.begin(9600);
+  if (!SD.begin()) {
+    Serial.println("SD card mount failed");
+    while(true);
+  }
   Serial.println("Attempting to connect to WPA network...");
   Serial.print("SSID: ");
   Serial.println(ssid);
