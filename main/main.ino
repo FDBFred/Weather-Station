@@ -4,7 +4,7 @@
 #include "src/Recording/record.h"
 #include <pinout.h>
 #include "src/Recording/SensorManager.h"
-//define WSD as the name of the api for all the data (temp, windspeed etc)
+
 void setup() {
   Serial.begin(115200);
 
