@@ -1,14 +1,19 @@
 #pragma once
-#include <string>
+#include <time.h>
 
+#include <freertos/FreeRTOS.h>
+#include <freertos/queue.h>
 
 namespace DataManager
 {
+
+    extern QueueHandle_t SensorQueue;
 
     enum class SensorType
     {
         TEMPERATURE,
         HUMIDITY,
+        LIGHT,
         PRESSURE
     };
 
@@ -18,6 +23,9 @@ namespace DataManager
         float dataValue;
         SensorType sensorType;
     };
-    
+
+
+    bool initializeQueue();
+    void uploadDataTask(void *pvParameters);
     void uploadData(const DataRow& dataRow);
 }

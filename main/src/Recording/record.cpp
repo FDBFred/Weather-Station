@@ -1,9 +1,12 @@
 #include "../../pinout.h"
 #include <Arduino.h>
+#include "record.h"
+#include "../Logging/Timer.h"
+#include <freertos/FreeRTOS.h>
+#include <freertos/queue.h>
 
 static bool ledPulseActive = false;
 static unsigned long ledPulseStartedAt = 0;
-
 
 
 void readTemperature()
@@ -32,7 +35,17 @@ void updateLed()
     }
 }
 
+void sendDataToQueue(float dataValue, DataManager::SensorType sensorType)
+{
+    DataManager::DataRow dataRow;
+    dataRow.timestamp = getCurrentTime();
+    dataRow.dataValue = dataValue;
+    dataRow.sensorType = sensorType;
 
+    if (xQueueSend(DataManager::SensorQueue, &dataRow, pdMS_TO_TICKS(100)) != pdPASS) {
+        Serial.println("Failed to send data to queue");
+    } 
+}
 
 void readLight()
 {

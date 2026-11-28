@@ -1,6 +1,8 @@
 #pragma once
+#include "../Logging/DataManager.h"
 
 void updateLed();
+void sendDataToQueue(float dataValue,  DataManager::SensorType sensorType);
 
 void readTemperature();
 void readTemperature(bool simulatedData);
