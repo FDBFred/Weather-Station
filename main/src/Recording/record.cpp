@@ -4,6 +4,7 @@
 #include "../Logging/Timer.h"
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
+#include <cstdlib>
 
 static bool ledPulseActive = false;
 static unsigned long ledPulseStartedAt = 0;
@@ -12,12 +13,16 @@ static unsigned long ledPulseStartedAt = 0;
 void readTemperature()
 {
   //todo
+
 }
 
 void readTemperature(bool simulatedData)
 {
     if (simulatedData) {
-        //todo
+      
+      int randomNum = rand() % 61;
+
+      sendDataToQueue(randomNum, DataManager::SensorType::TEMPERATURE);
 
       digitalWrite(BUILTIN_LED, HIGH);
       ledPulseStartedAt = millis();
@@ -55,17 +60,10 @@ void readLight()
 void readLight(bool simulatedData)
 {
   if (simulatedData) {
-    //todo
-  
+    int randomNum = rand() % 101;
 
-
-
-
-
-
-
-
-} else {
+    sendDataToQueue(randomNum, DataManager::SensorType::LIGHT);
+  } else {
     readLight();
   }
 }
@@ -80,14 +78,9 @@ void readHumidity()
 void readHumidity(bool simulatedData)
 {
     if (simulatedData) {
-        //todo
+      int randomNum = rand() % 101;
 
-
-
-
-
-
-
+      sendDataToQueue(randomNum, DataManager::SensorType::HUMIDITY);
 
     } else {
         readHumidity();
@@ -103,12 +96,9 @@ void readPressure()
 void readPressure(bool simulatedData)
 {
   if (simulatedData) {
-    //todo
+    int randomNum = rand() % 1001 + 900; // Simulated pressure between 900 and 2000 hPa
 
-
-
-
-
+    sendDataToQueue(randomNum, DataManager::SensorType::PRESSURE);
 
   } else {
     readPressure();

@@ -77,9 +77,12 @@ void DataManager::uploadData(const DataRow &dataRow)
     if (!formatTime(dataRow.timestamp, timestampText, sizeof(timestampText))) {
         Serial.println("Could not format timestamp");
         file.close();
+
         return;
     }
 
     file.printf("%s,%s,%.2f\n", timestampText, sensorName, dataRow.dataValue);
     file.close();
+    Serial.printf("Data uploaded: %s,%s,%.2f\n", timestampText, sensorName, dataRow.dataValue);
+    
 }

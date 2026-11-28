@@ -28,17 +28,17 @@ void readSensorTask(void *) {
 
     if (now - lastLight >= lightInterval) {
       lastLight = now;
-      readLight();
+      readLight(true);
     }
 
     if (now - lastHumidity >= humidityInterval) {
       lastHumidity = now;
-      readHumidity();
+      readHumidity(true);
     }
 
     if (now - lastPressure >= pressureInterval) {
       lastPressure = now;
-      readPressure();
+      readPressure(true);
     }
 
     updateLed();
