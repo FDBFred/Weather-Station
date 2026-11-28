@@ -4,12 +4,20 @@
 
 namespace DataManager
 {
+
+    enum class SensorType
+    {
+        TEMPERATURE,
+        HUMIDITY,
+        PRESSURE
+    };
+
     struct DataRow
     {
         time_t timestamp;
         float dataValue;
-        std::string sensor;
+        SensorType sensorType;
     };
     
-    void uploadData();
+    void uploadData(const DataRow& dataRow);
 }
