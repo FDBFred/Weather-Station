@@ -4,7 +4,7 @@
 #include "src/Recording/record.h"
 #include <pinout.h>
 #include "src/Recording/SensorManager.h"
-
+#define WSD 
 void setup() {
   Serial.begin(115200);
 
