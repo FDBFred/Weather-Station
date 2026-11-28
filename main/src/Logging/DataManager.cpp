@@ -29,7 +29,7 @@ void DataManager::uploadDataTask(void *pvParameters)
         } else {
             Serial.println("Failed to receive data from queue");
         }   
-        vTaskDelay(pdMS_TO_TICKS(100)); // Adjust the delay as needed
+        vTaskDelay(pdMS_TO_TICKS(100));
     }
 }
 
