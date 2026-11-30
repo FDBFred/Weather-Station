@@ -13,6 +13,21 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Reject unexpected files
+        run: |
+          bad=$(git ls-files | grep -vE '^(\.github/.+|\.gitignore|readme\.md|main/.+\.(ino|h|cpp))$' || true)
+          if [ -n "$bad" ]; then
+            echo "Unexpected files:"
+            echo "$bad"
+            exit 1
+          fi
+
+      - name: Static analysis
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck
+          cppcheck --enable=warning,performance,portability --error-exitcode=1 --language=c++ --std=c++17 --suppress=missingInclude --suppress=missingIncludeSystem main main/main.ino
+
       - name: Install Arduino CLI
         uses: arduino/setup-arduino-cli@v2
 
