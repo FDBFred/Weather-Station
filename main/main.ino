@@ -5,6 +5,7 @@
 #include <pinout.h>
 #include "src/Recording/SensorManager.h"
 #include "src/Logging/DataManager.h"
+#include "src/WebServer/DataServer.h"
 
 void setup() {
   Serial.begin(115200);
@@ -14,9 +15,10 @@ void setup() {
   //TODO: INitialise RTC and check for errors
 
   pinMode(BUILTIN_LED, OUTPUT);
+  SD.begin(PIN_SD_CS);
 
-  if (!DataManager::initializeQueue()) {
-    Serial.println("Failed to initialize SensorQueue");
+  if (!DataManager::initialize()) {
+    Serial.println("Failed to initialize DataManager");
     return;
   }
 
@@ -27,6 +29,11 @@ void setup() {
 
   if (xTaskCreate(DataManager::uploadDataTask, "uploadData", 4096, nullptr, 1, nullptr) != pdPASS) {
     Serial.println("Failed to create upload task");
+    return;
+  }
+
+  if (xTaskCreate(webServerTask, "webServer", 8192, nullptr, 1, nullptr) != pdPASS) {
+    Serial.println("Failed to create web server task");
     return;
   }
 }
