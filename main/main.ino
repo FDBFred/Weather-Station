@@ -17,8 +17,8 @@ void setup() {
   pinMode(BUILTIN_LED, OUTPUT);
   SD.begin(PIN_SD_CS);
 
-  if (!DataManager::initializeQueue()) {
-    Serial.println("Failed to initialize SensorQueue");
+  if (!DataManager::initialize()) {
+    Serial.println("Failed to initialize DataManager");
     return;
   }
 
