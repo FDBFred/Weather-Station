@@ -1,9 +1,7 @@
 #include <WiFi.h>
 #include <vector>
 #include "../Logging/DataManager.h"
-
-char ssid[] = "networkSSID";          //  your network SSID (name)
-char pass[] = "networkPassword";   // your network password
+#include <constants.h>
 
 WiFiServer server(80);
 
