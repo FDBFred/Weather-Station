@@ -1,2 +1,2 @@
-#define networkSSID "YourNetworkSSID"
-#define networkPassword "YourNetworkPassword"
+#define networkSSID "your Wi-Fi name"
+#define networkPassword "your Wi-Fi password"

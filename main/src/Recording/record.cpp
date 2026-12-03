@@ -96,7 +96,7 @@ void readPressure()
 void readPressure(bool simulatedData)
 {
   if (simulatedData) {
-    int randomNum = rand() % 1001 + 900; // Simulated pressure between 900 and 2000 hPa
+    int randomNum = rand() % 1001 + 900;
 
     sendDataToQueue(randomNum, DataManager::SensorType::PRESSURE);
 

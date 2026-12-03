@@ -97,14 +97,12 @@ cd Weather-Station
 
 ### 2. Set your Wi-Fi details
 
-Edit these two lines near the top of [`main/src/WebServer/DataServer.cpp`](main/src/WebServer/DataServer.cpp):
+Edit [`main/constants.h`](main/constants.h) and replace the two placeholder values:
 
 ```cpp
-char ssid[] = "networkSSID";          // replace with your network name
-char pass[] = "networkPassword";      // replace with your network password
+#define networkSSID "YourNetworkSSID"             // your network name
+#define networkPassword "YourNetworkPassword"     // your network password
 ```
-
-Changing [`main/constants.h`](main/constants.h) has no effect, because the web server does not use it yet.
 
 Networks that require a username as well as a password (WPA2-Enterprise), or a sign-in web page, are not supported.
 
@@ -209,7 +207,7 @@ Until the clock is implemented, every reading goes into `1970-01-01.csv`, and th
 | --- | --- |
 | `SD card initialization failed` | Check the wiring, make sure the card is inserted and formatted as FAT32, then restart the board |
 | `Could not create the log folder` or `Could not open /logs/...` | Check that the card is seated, writable and not full |
-| `WiFi not connected, retrying...` repeats | Check the name and password in `DataServer.cpp`, and that the network is 2.4 GHz |
+| `WiFi not connected, retrying...` repeats | Check the name and password in `constants.h`, and that the network is 2.4 GHz |
 | The address appears but the page does not load | Check that both devices are on the same network. Some networks block devices from reaching each other |
 | `Failed to send data to queue` | Logging is falling behind. Check the SD card |
 | All readings are dated `1970-01-01` | Expected for now (see [Project status](#project-status)) |
@@ -222,7 +220,7 @@ Until the clock is implemented, every reading goes into `1970-01-01.csv`, and th
 main/
 ├── main.ino                  Start-up: sets up storage and creates the tasks
 ├── pinout.h                  GPIO pin assignments
-├── constants.h               Wi-Fi placeholders (not used yet)
+├── constants.h               Wi-Fi network name and password
 └── src/
     ├── Recording/
     │   ├── SensorManager.*   Reading schedule

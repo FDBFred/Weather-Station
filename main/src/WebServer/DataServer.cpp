@@ -1,7 +1,7 @@
 #include <WiFi.h>
 #include <vector>
 #include "../Logging/DataManager.h"
-#include <constants.h>
+#include "../../constants.h"
 
 WiFiServer server(80);
 
@@ -191,7 +191,7 @@ void manageWebServer() {
 void webServerTask(void *) {
   bool serverStarted = false;
   uint32_t lastAttempt = millis();
-  WiFi.begin(ssid, pass);
+  WiFi.begin(networkSSID, networkPassword);
 
   for (;;) {
     if (WiFi.status() == WL_CONNECTED) {
@@ -206,7 +206,7 @@ void webServerTask(void *) {
       lastAttempt = millis();
       Serial.println("WiFi not connected, retrying...");
       WiFi.disconnect();
-      WiFi.begin(ssid, pass);
+      WiFi.begin(networkSSID, networkPassword);
     }
     vTaskDelay(pdMS_TO_TICKS(100));
   }
